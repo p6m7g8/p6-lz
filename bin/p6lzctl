@@ -122,16 +122,24 @@ p6_lz_cmd_stacks() {
 
   local account_ids=$(p6_aws_svc_organizations_account_list_active_ids_without_management)
   local account_id
+  local failed_account_ids=""
   for account_id in $account_ids; do
     local account_name=$(p6_aws_svc_organizations_account_name_from_account_id $account_id)
     p6_h3 "$account_name"
-    p6_aws_svc_organizations_sts_run_as $account_id p6_lz_util_stacks_list
+    if ! p6_aws_svc_organizations_sts_run_as $account_id p6_lz_util_stacks_list; then
+      failed_account_ids="$failed_account_ids $account_id"
+    fi
     p6_msg
   done
 
   local management_account_name=$(p6_aws_svc_organization_management_account_name_get)
   p6_h3 "$management_account_name"
   p6_lz_util_stacks_list
+
+  if [ -n "$failed_account_ids" ]; then
+    echo "p6lzctl: stacks failed for accounts:$failed_account_ids" >&2
+    return 1
+  fi
 
   p6_return_void
 }
@@ -470,9 +478,17 @@ p6_lz_run_phase_2_bootstrap_trust() {
   local management_account_id=$(p6_aws_svc_organizations_management_account_id_get)
   local account_ids=$(p6_aws_svc_organizations_account_list_active_ids_without_management)
   local account_id
+  local failed_account_ids=""
   for account_id in $account_ids; do
-    p6_aws_svc_organizations_sts_run_as "$account_id" p6_awscdk_cli_bootstrap_trust "$action" "" "$account_id" "$AWS_REGION" "$management_account_id"
+    if ! p6_aws_svc_organizations_sts_run_as "$account_id" p6_awscdk_cli_bootstrap_trust "$action" "" "$account_id" "$AWS_REGION" "$management_account_id"; then
+      failed_account_ids="$failed_account_ids $account_id"
+    fi
   done
+
+  if [ -n "$failed_account_ids" ]; then
+    echo "p6lzctl: bootstrap trust failed for accounts:$failed_account_ids" >&2
+    return 1
+  fi
 
   p6_return_void
 }
