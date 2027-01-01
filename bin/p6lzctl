@@ -205,11 +205,13 @@ p6_lz_cmd_destroy() {
   p6_h2 "Destroying"
 
   p6_h3 "Cleaning CLI"
-  local audit_account_name=$(p6_lz_util_audit_account_name)
-  p6_aws_svc_organizations_sts_run_as $audit_account_name p6_lz_destroy_audit
+  local audit_account_id=$(p6_lz_util_audit_account_id_get)
+  p6_lz_util_account_id_assert "audit" "$audit_account_id"
+  p6_aws_svc_organizations_sts_run_as "$audit_account_id" p6_lz_destroy_audit
 
-  local logarchive_account_name=$(p6_lz_util_logarchive_account_name)
-  p6_aws_svc_organizations_sts_run_as $logarchive_account_name p6_lz_destroy_logarchive
+  local logarchive_account_id=$(p6_lz_util_logarchive_account_id_get)
+  p6_lz_util_account_id_assert "logarchive" "$logarchive_account_id"
+  p6_aws_svc_organizations_sts_run_as "$logarchive_account_id" p6_lz_destroy_logarchive
 
   p6_h3 "Cleaning CDK"
   p6_awscdk_cli_execute destroy
@@ -561,8 +563,15 @@ p6_lz_run_phase_3_audit_account() {
   p6_awscdk_cli_execute $action p6-lz-audit-1
 
   p6_h3 "Phase 3: Audit: CloudTrail Start Logging"
-  local audit_account_name=$(p6_lz_util_audit_account_name)
-  p6_aws_svc_organizations_sts_run_as $audit_account_name p6_cirrus_cloudtrail_trail_logging_start p6-lz-
+  # Pass the account id, not the name: the p6aws name lookup never matches the
+  # tab separated list-accounts output, which left the role ARN with no account.
+  local audit_account_id=$(p6_lz_util_audit_account_id_get)
+  p6_lz_util_account_id_assert "audit" "$audit_account_id"
+  if p6_string_eq "$action" "deploy"; then
+    p6_aws_svc_organizations_sts_run_as "$audit_account_id" p6_cirrus_cloudtrail_trail_logging_start p6-lz-
+  else
+    p6_msg "skipped: start-logging only runs on deploy (action: $action)"
+  fi
 
   p6_h3 "Phase 3: Audit-2"
   p6_awscdk_cli_execute $action p6-lz-audit-2
@@ -779,6 +788,53 @@ p6_lz_util_audit_account_id_get() {
   local audit_account_id=$(yq '.accounts.audit.AccountId' conf/accounts.yml)
 
   p6_return_str "$audit_account_id"
+}
+
+######################################################################
+#<
+#
+# Function: str logarchive_account_id = p6_lz_util_logarchive_account_id_get()
+#
+#  Returns:
+#	str - logarchive_account_id
+#
+#>
+######################################################################
+p6_lz_util_logarchive_account_id_get() {
+
+  local logarchive_account_id=$(yq '.accounts.logarchive.AccountId' conf/accounts.yml)
+
+  p6_return_str "$logarchive_account_id"
+}
+
+######################################################################
+#<
+#
+# Function: p6_lz_util_account_id_assert(account_type, account_id)
+#
+#  Args:
+#	account_type - key under .accounts in conf/accounts.yml
+#	account_id - AccountId read for that key
+#
+#>
+######################################################################
+p6_lz_util_account_id_assert() {
+  local account_type="$1"
+  local account_id="$2"
+
+  case $account_id in
+  012345678912)
+    p6_error "p6lzctl: .accounts.$account_type.AccountId in conf/accounts.yml is still the accounts.yml.in placeholder; no ACTIVE organization account was mapped to '$account_type'"
+    exit 1
+    ;;
+  [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]) ;;
+  *)
+    p6_error "p6lzctl: .accounts.$account_type.AccountId in conf/accounts.yml is '$account_id', not a 12 digit AWS account id; refusing to assume OrganizationAccountAccessRole"
+    exit 1
+    ;;
+  esac
+
+  p6_return_void
 }
 
 ######################################################################

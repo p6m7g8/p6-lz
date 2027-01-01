@@ -9,24 +9,14 @@ export class P6LzSraInspector extends cdk.Resource {
   constructor(scope: Construct, id: string, props: IP6LzSraInspectorProps) {
     super(scope, id)
 
-    const delegation = new AwsCustomResource(this, 'EnableInspector2DelegatedAdmin', {
-      onCreate: {
-        service: 'Inspector2',
-        action: 'enableDelegatedAdminAccount',
-        parameters: {
-          delegatedAdminAccountId: props.auditAccountId,
-        },
-        physicalResourceId: PhysicalResourceId.of(`EnableInspector2DelegatedAdmin-${props.auditAccountId}`),
-      },
-      policy: AwsCustomResourcePolicy.fromSdkCalls({ resources: AwsCustomResourcePolicy.ANY_RESOURCE }),
-    })
-
+    // The delegated admin is enabled from the management account in
+    // p6-lz-management-2-inspector, which deploys before this stack.
     const orgPolicy = new AwsCustomResource(this, 'UpdateInspector2OrgConfig', {
       onCreate: {
         service: 'Inspector2',
         action: 'updateOrganizationConfiguration',
         parameters: {
-          autoEnable: 'ec2=true,ecr=true,lambda=true',
+          autoEnable: { ec2: true, ecr: true, lambda: true },
         },
         physicalResourceId: PhysicalResourceId.of('UpdateInspector2OrgConfig-ec2=true,ecr=true,lambda=true'),
       },
@@ -34,7 +24,7 @@ export class P6LzSraInspector extends cdk.Resource {
         service: 'Inspector2',
         action: 'updateOrganizationConfiguration',
         parameters: {
-          autoEnable: 'ec2=true,ecr=true,lambda=true',
+          autoEnable: { ec2: true, ecr: true, lambda: true },
         },
         physicalResourceId: PhysicalResourceId.of('UpdateInspector2OrgConfig-ec2=true,ecr=true,lambda=true'),
       },
@@ -42,13 +32,12 @@ export class P6LzSraInspector extends cdk.Resource {
         service: 'Inspector2',
         action: 'updateOrganizationConfiguration',
         parameters: {
-          autoEnable: 'ec2=false,ecr=false,lambda=false',
+          autoEnable: { ec2: false, ecr: false, lambda: false },
         },
         physicalResourceId: PhysicalResourceId.of('UpdateInspector2OrgConfig-ec2=false,ecr=false,lambda=false'),
       },
       policy: AwsCustomResourcePolicy.fromSdkCalls({ resources: AwsCustomResourcePolicy.ANY_RESOURCE }),
     })
-    orgPolicy.node.addDependency(delegation)
 
     const resourceTypes = ['EC2', 'ECR', 'LAMBDA', 'LAMBDA_CODE']
     const enabled = new AwsCustomResource(this, 'EnableInspector2', {
