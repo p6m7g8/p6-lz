@@ -1,5 +1,7 @@
 name: Deploy
 
+# The cdk-app flavor with p6-lz's own deploy command and env dump.
+
 on:
   push:
     branches:
@@ -7,7 +9,26 @@ on:
   workflow_dispatch: {}
 
 jobs:
+  # No AWS_ROLE secret (a template repo): skip cleanly, not fail every merge.
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      has_role: ${{ steps.check.outputs.has_role }}
+    steps:
+      - id: check
+        env:
+          AWS_ROLE: ${{ secrets.AWS_ROLE }}
+        run: |
+          if [ -n "$AWS_ROLE" ]; then
+            echo "has_role=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_role=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::AWS_ROLE secret is not set; skipping deploy"
+          fi
+
   deploy:
+    needs: check
+    if: needs.check.outputs.has_role == 'true'
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -16,9 +37,9 @@ jobs:
       - name: Env
         shell: bash
         run: |
-          env |sort
+          env | sort
       - name: CDK Build and Deploy
-        uses: p6m7g8-actions/cdk-deploy@main
+        uses: p6m7g8-actions/p6-cdk-deploy@main
         with:
           aws_region: ${{ secrets.CDK_DEPLOY_REGION }}
           aws_role: ${{ secrets.AWS_ROLE }}
