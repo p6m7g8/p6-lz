@@ -1494,8 +1494,8 @@ packages:
   base64-js@1.5.1:
     resolution: {integrity: sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==}
 
-  baseline-browser-mapping@2.11.46:
-    resolution: {integrity: sha512-Jk24mGVzPSBapc3c6BQYCfVl0utM/TSF2m45rv7N751py9N6Xyfu+gDyAXEUxxREstjLmpCgHq4ucYuQaP9BQQ==}
+  baseline-browser-mapping@2.11.47:
+    resolution: {integrity: sha512-DgQO4E9pKdgLSv5X5TutYIdi6tAgKmOPYHSw3QIIrGcJwuLRk6RiPSjiwhX99KLmXpJ8PCwRh4ROJAMedCgIWQ==}
     engines: {node: '>=6.0.0'}
     hasBin: true
 
@@ -1612,8 +1612,8 @@ packages:
   character-entities@2.0.2:
     resolution: {integrity: sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ==}
 
-  ci-info@4.5.0:
-    resolution: {integrity: sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw==}
+  ci-info@4.6.0:
+    resolution: {integrity: sha512-cT43wWlggUbkNe0aQQo9qvHOnvrFdIQ8M2wJTz8Ezn3jHLpXpN+DQaOVLC/F7+51mk3WFmqiX3Jf5G5orCxffg==}
     engines: {node: '>=8'}
 
   cjs-module-lexer@2.3.0:
@@ -1830,8 +1830,8 @@ packages:
   enabled@2.0.0:
     resolution: {integrity: sha512-AKrN98kuwOzMIdAizXGI86UFBoo26CL21UM763y1h/GMSJ4/OHU9k2YlsmBpyScFo/wbLzWQJBMCW4+IO3/+OQ==}
 
-  enhanced-resolve@5.28.0:
-    resolution: {integrity: sha512-EgtAtmN3lRLQKxte2iXkH9Bfs/cvmd/t/gaCwwKEGVpJA9dBjeat0EjwmLmnVaVEamuCu69AZjah5ICmOxB6Ag==}
+  enhanced-resolve@5.29.1:
+    resolution: {integrity: sha512-hM0Rf1hvq0Mx1wyWRmYewLHCzUVE3cKAWYcLqajlcY31kXOzX/KB3yuhe1OTVU0EaEFpaSaxSBZLERtGmH3wBw==}
     engines: {node: '>=10.13.0'}
 
   entities@4.5.0:
@@ -1998,8 +1998,8 @@ packages:
       '@typescript-eslint/parser':
         optional: true
 
-  eslint-plugin-jsdoc@65.12.2:
-    resolution: {integrity: sha512-tnAuFUQ5YolfLqR4SKHgLwE7jU4hcrCT9+MtIU867478znICw5igaoYu1Y9FEochPytANVleb903lmX+fgWP9g==}
+  eslint-plugin-jsdoc@65.12.3:
+    resolution: {integrity: sha512-uKCS3BEFihhKdABmuF15gUQOCVRd1vvrVaj6APnqqSx3c8LvCNUEpsr7sFm10kqcnal4qPJfJqqyl0Cq1J1+bg==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       eslint: ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0
@@ -2732,8 +2732,8 @@ packages:
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
-  js-yaml@3.16.0:
-    resolution: {integrity: sha512-LRD8aPHLsL9AJnm73ko4IFfpVF0DFc8kFJzE5H9Rbhr2jhPQvnp59Vjfk7tixDRzX6tuXnBE31JUiSmYzVEn8Q==}
+  js-yaml@3.16.1:
+    resolution: {integrity: sha512-GchxiaprixHMafHAfgVFV6IL6jG4g0WdtCtbXh1RmTrqKuCsvvnbmnHAIxjrcq2n5XM3vpU5RBrFKpR1aZlgCw==}
     hasBin: true
 
   js-yaml@5.7.0:
@@ -3595,11 +3595,11 @@ packages:
   truncate-utf8-bytes@1.0.2:
     resolution: {integrity: sha512-95Pu1QXQvruGEhv62XCMO3Mm90GscOCClvrIUwCM0PYOXK3kaF3l3sIHxx71ThJfcbM2O5Au6SO3AWCSEfW4mQ==}
 
-  ts-api-utils@2.5.1:
-    resolution: {integrity: sha512-wscL7l0oyUINhMEGswuaB2APas0nnSyUDSNvesxqTYr4LApo+6f3Q7dMsDKfvKrvBb0SqBqugccb+uJYvnBESA==}
+  ts-api-utils@2.6.0:
+    resolution: {integrity: sha512-WJ72DvyqF1pAvvfZjaLWy02A7EbBq+uAey16E8+JLk3O/oP0vG2+ShfgKT9/HL8fn+I81RUeKx5fxZ0F5DmwiQ==}
     engines: {node: '>=18.12'}
     peerDependencies:
-      typescript: '>=4.8.4'
+      typescript: '>=4.8.4 <7 || >=7.1.2'
 
   ts-declaration-location@1.0.7:
     resolution: {integrity: sha512-EDyGAwH1gO0Ausm9gV6T2nUvBgXT5kGoCMJPllOaooZ+4VvJiKBdZE7wK18N1deEowhcUptS+5GXZK8U/fvpwA==}
@@ -3781,8 +3781,8 @@ packages:
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
 
-  watchpack@2.9.1:
-    resolution: {integrity: sha512-eV2Jj8AnRGWphzL0y2Xfda7Pg/HZOhxPNxkxCmKxNz/DdmjjUk4CN9FDUskCR8DNNDP+zjtnPuW5fwcE8SZnRQ==}
+  watchpack@2.9.3:
+    resolution: {integrity: sha512-MK+8dB2dTRthB7txx/Za6QvJZE/yiEpCKYRZJ94/TxW8ry50gq8W1jWRFG6ZGPuUUQmjvMAHsQzoaa02XjS2Fw==}
     engines: {node: '>=10.13.0'}
 
   which-boxed-primitive@1.1.1:
@@ -3914,7 +3914,7 @@ snapshots:
       eslint-plugin-antfu: 3.3.2(eslint@10.17.0)
       eslint-plugin-command: 4.0.0(@typescript-eslint/typescript-estree@8.79.0(typescript@5.9.3))(@typescript-eslint/utils@8.79.0(eslint@10.17.0)(typescript@5.9.3))(eslint@10.17.0)
       eslint-plugin-import-lite: 0.6.0(eslint@10.17.0)
-      eslint-plugin-jsdoc: 65.12.2(eslint@10.17.0)(typescript@5.9.3)
+      eslint-plugin-jsdoc: 65.12.3(eslint@10.17.0)(typescript@5.9.3)
       eslint-plugin-jsonc: 3.4.2(eslint@10.17.0)
       eslint-plugin-n: 18.6.0(eslint@10.17.0)(ts-declaration-location@1.0.7(typescript@5.9.3))(typescript@5.9.3)
       eslint-plugin-perfectionist: 5.15.0(eslint@10.17.0)(typescript@5.9.3)
@@ -4582,7 +4582,7 @@ snapshots:
       camelcase: 5.3.1
       find-up: 4.1.0
       get-package-type: 0.1.0
-      js-yaml: 3.16.0
+      js-yaml: 3.16.1
       resolve-from: 5.0.0
 
   '@istanbuljs/schema@0.1.6': {}
@@ -4607,7 +4607,7 @@ snapshots:
       '@types/node': 26.6.12
       ansi-escapes: 4.3.2
       chalk: 4.1.2
-      ci-info: 4.5.0
+      ci-info: 4.6.0
       exit-x: 0.2.2
       fast-json-stable-stringify: 2.1.0
       graceful-fs: 4.2.12
@@ -5034,7 +5034,7 @@ snapshots:
       eslint: 10.17.0
       ignore: 7.0.19
       natural-compare: 1.4.0
-      ts-api-utils: 2.5.1(typescript@5.9.3)
+      ts-api-utils: 2.6.0(typescript@5.9.3)
       typescript: 5.9.3
     transitivePeerDependencies:
       - supports-color
@@ -5079,7 +5079,7 @@ snapshots:
       '@typescript-eslint/utils': 8.79.0(eslint@10.17.0)(typescript@5.9.3)
       debug: 4.4.3
       eslint: 10.17.0
-      ts-api-utils: 2.5.1(typescript@5.9.3)
+      ts-api-utils: 2.6.0(typescript@5.9.3)
       typescript: 5.9.3
     transitivePeerDependencies:
       - '@typescript/native'
@@ -5098,7 +5098,7 @@ snapshots:
       minimatch: 11.0.33
       semver: 7.8.6
       tinyglobby: 0.2.17
-      ts-api-utils: 2.5.1(typescript@5.9.3)
+      ts-api-utils: 2.6.0(typescript@5.9.3)
       typescript: 5.9.3
     transitivePeerDependencies:
       - supports-color
@@ -5367,8 +5367,8 @@ snapshots:
     dependencies:
       aws-sdk: 2.1693.0
       commander: 3.0.2
-      js-yaml: 3.16.0
-      watchpack: 2.9.1
+      js-yaml: 3.16.1
+      watchpack: 2.9.3
 
   aws-sdk@2.1693.0:
     dependencies:
@@ -5450,7 +5450,7 @@ snapshots:
 
   base64-js@1.5.1: {}
 
-  baseline-browser-mapping@2.11.46: {}
+  baseline-browser-mapping@2.11.47: {}
 
   boolbase@1.0.0: {}
 
@@ -5471,7 +5471,7 @@ snapshots:
 
   browserslist@4.30.1:
     dependencies:
-      baseline-browser-mapping: 2.11.46
+      baseline-browser-mapping: 2.11.47
       caniuse-lite: 1.0.30001835
       electron-to-chromium: 1.5.518
       node-releases: 2.0.72
@@ -5573,7 +5573,7 @@ snapshots:
 
   character-entities@2.0.2: {}
 
-  ci-info@4.5.0: {}
+  ci-info@4.6.0: {}
 
   cjs-module-lexer@2.3.0: {}
 
@@ -5744,7 +5744,7 @@ snapshots:
 
   enabled@2.0.0: {}
 
-  enhanced-resolve@5.28.0:
+  enhanced-resolve@5.29.1:
     dependencies:
       graceful-fs: 4.2.12
       tapable: 2.3.6
@@ -5986,7 +5986,7 @@ snapshots:
       - eslint-import-resolver-webpack
       - supports-color
 
-  eslint-plugin-jsdoc@65.12.2(eslint@10.17.0)(typescript@5.9.3):
+  eslint-plugin-jsdoc@65.12.3(eslint@10.17.0)(typescript@5.9.3):
     dependencies:
       '@es-joy/escodegen': 5.0.2
       '@es-joy/jsdoccomment': 1.2.16
@@ -6030,7 +6030,7 @@ snapshots:
   eslint-plugin-n@18.6.0(eslint@10.17.0)(ts-declaration-location@1.0.7(typescript@5.9.3))(typescript@5.9.3):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0)
-      enhanced-resolve: 5.28.0
+      enhanced-resolve: 5.29.1
       eslint: 10.17.0
       eslint-plugin-es-x: 7.8.0(eslint@10.17.0)
       get-tsconfig: 4.14.8
@@ -6095,7 +6095,7 @@ snapshots:
       browserslist: 4.30.1
       change-case: 5.4.4
       character-entities-html4: 2.1.0
-      ci-info: 4.5.0
+      ci-info: 4.6.0
       core-js-compat: 3.52.0
       detect-indent: 7.0.2
       entities: 8.1.0
@@ -6741,7 +6741,7 @@ snapshots:
       '@jest/types': 30.5.1
       babel-jest: 30.5.2(@babel/core@7.29.21)
       chalk: 4.1.2
-      ci-info: 4.5.0
+      ci-info: 4.6.0
       deepmerge: 4.3.1
       glob: 13.0.7
       graceful-fs: 4.2.12
@@ -6945,7 +6945,7 @@ snapshots:
       '@jest/types': 30.5.1
       '@types/node': 26.6.12
       chalk: 4.1.2
-      ci-info: 4.5.0
+      ci-info: 4.6.0
       graceful-fs: 4.2.12
       picomatch: 4.0.7
 
@@ -6994,7 +6994,7 @@ snapshots:
 
   js-tokens@4.0.0: {}
 
-  js-yaml@3.16.0:
+  js-yaml@3.16.1:
     dependencies:
       argparse: 1.0.10
       esprima: 4.0.1
@@ -8074,7 +8074,7 @@ snapshots:
     dependencies:
       utf8-byte-length: 1.0.5
 
-  ts-api-utils@2.5.1(typescript@5.9.3):
+  ts-api-utils@2.6.0(typescript@5.9.3):
     dependencies:
       typescript: 5.9.3
 
@@ -8308,7 +8308,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  watchpack@2.9.1:
+  watchpack@2.9.3:
     dependencies:
       graceful-fs: 4.2.12
 
